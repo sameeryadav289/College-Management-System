@@ -1,7 +1,6 @@
 
-// ===================================
 // COLLEGE MANAGEMENT SYSTEM
-// ===================================
+
 
 // Load saved student records
 let students = JSON.parse(
@@ -15,9 +14,9 @@ const form = document.getElementById("studentForm");
 const studentList = document.getElementById("studentList");
 const feeList = document.getElementById("feeList");
 
-// ===================================
+
 // 1. DATA MIGRATION
-// ===================================
+
 
 // Keep older student records compatible
 students = students.map(s => ({
@@ -34,9 +33,9 @@ students = students.map(s => ({
     payments: Array.isArray(s.payments) ? s.payments : []
 }));
 
-// ===================================
+
 // 2. SAVE DATA
-// ===================================
+
 
 function saveData() {
     localStorage.setItem(
@@ -45,9 +44,8 @@ function saveData() {
     );
 }
 
-// ===================================
 // 3. GRADE CALCULATION
-// ===================================
+
 
 function getGrade(marks) {
     if (marks >= 90) return "A+";
@@ -58,9 +56,9 @@ function getGrade(marks) {
     return "F";
 }
 
-// ===================================
+
 // 4. FEE STATUS
-// ===================================
+
 
 function getDue(student) {
     return Math.max(
@@ -83,9 +81,9 @@ function getFeeStatus(student) {
     return "Unpaid";
 }
 
-// ===================================
+
 // 5. DASHBOARD ANALYTICS
-// ===================================
+
 
 function updateDashboard() {
 
@@ -130,9 +128,8 @@ function updateDashboard() {
         highestMarks < 0 ? "-" : getGrade(highestMarks);
 }
 
-// ===================================
 // 6. STUDENT RECORDS (A-Z SORTING)
-// ===================================
+
 
 function displayStudents(data = students) {
 
@@ -190,9 +187,8 @@ function displayStudents(data = students) {
     });
 }
 
-// ===================================
 // 7. ADD AND UPDATE STUDENTS
-// ===================================
+
 
 form.addEventListener("submit", function(e) {
 
@@ -253,9 +249,9 @@ form.addEventListener("submit", function(e) {
     refreshAll();
 });
 
-// ===================================
+
 // 8. EDIT STUDENT
-// ===================================
+
 
 function editStudent(index) {
 
@@ -280,9 +276,8 @@ function editStudent(index) {
     form.scrollIntoView({ behavior: "smooth" });
 }
 
-// ===================================
 // 9. DELETE STUDENT
-// ===================================
+
 
 function deleteStudent(index) {
 
@@ -307,9 +302,9 @@ function deleteStudent(index) {
     refreshAll();
 }
 
-// ===================================
+
 // 10. FEE MANAGEMENT TABLE
-// ===================================
+
 
 function displayFees() {
 
@@ -399,9 +394,9 @@ function displayFees() {
     });
 }
 
-// ===================================
+
 // 11. RECORD FEE PAYMENT
-// ===================================
+
 
 function makePayment(index) {
 
@@ -451,9 +446,8 @@ function makePayment(index) {
     printReceipt(index);
 }
 
-// ===================================
 // 12. PRINT FEE RECEIPT
-// ===================================
+
 
 function printReceipt(index) {
 
@@ -555,9 +549,9 @@ function printReceipt(index) {
     receiptWindow.document.close();
 }
 
-// ===================================
+
 // 13. STUDENT SEARCH AND FILTER
-// ===================================
+
 
 function filterStudents() {
 
@@ -594,9 +588,8 @@ document.getElementById("filterCourse")
 document.getElementById("filterSection")
     .addEventListener("change", filterStudents);
 
-// ===================================
 // 14. FEE SEARCH AND FILTER
-// ===================================
+
 
 document.getElementById("feeSearch")
     .addEventListener("input", displayFees);
@@ -604,9 +597,9 @@ document.getElementById("feeSearch")
 document.getElementById("feeFilter")
     .addEventListener("change", displayFees);
 
-// ===================================
+
 // 15. EXPORT STUDENT CSV
-// ===================================
+
 
 document.getElementById("exportBtn")
     .addEventListener("click", function() {
@@ -654,9 +647,8 @@ document.getElementById("exportBtn")
         URL.revokeObjectURL(url);
     });
 
-// ===================================
 // 16. DARK MODE
-// ===================================
+
 
 document.getElementById("themeBtn")
     .addEventListener("click", function() {
@@ -678,9 +670,8 @@ if (localStorage.getItem("darkMode") === "true") {
         "☀ Light Mode";
 }
 
-// ===================================
-// 17. REFRESH ALL TABLES
-// ===================================
+//17. REFRESH ALL TABLES
+
 
 function refreshAll() {
 
